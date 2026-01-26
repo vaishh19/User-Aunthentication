@@ -1,216 +1,105 @@
-# Authentication
+User Authentication System
 
-Given an `app.js` file and a database file `userData.db` consisting of a  table `user`.
+A backend application built using Node.js and Express that provides secure user registration, login, and password management with encrypted password storage using bcrypt.
 
-Write APIs to perform operations on the table `user` containing the following columns,
+🚀 Features
 
-**User Table**
+User registration with encrypted passwords
 
-| Column   | Type    |
-| -------- | ------- |
-| username | TEXT |
-| name     | TEXT    |
-| password | TEXT    |
-| gender   | TEXT    |
-|location|TEXT|
+Secure login authentication
 
-### API 1
+Password change functionality
 
-#### Path: `/register`
+Password validation rules
 
-#### Method: `POST`
+SQLite database for persistent storage
 
-**Request**
+RESTful API design
 
-```
-{
-  "username": "adam_richard",
-  "name": "Adam Richard",
-  "password": "richard_567",
-  "gender": "male",
-  "location": "Detroit"
-}
-```
+🛠️ Tech Stack
 
-- **Scenario 1**
+Node.js
 
-  - **Description**:
+Express.js
 
-    If the username already exists
+SQLite
 
-  - **Response**
-    - **Status code**
-      ```
-      400
-      ```
-    - **Status text**
-      ```
-      User already exists
-      ```
+bcrypt
 
-- **Scenario 2**
+JavaScript (ES6)
 
-  - **Description**:
+📂 Project Structure
+.
+├── app.js
+├── userData.db
+├── package.json
+└── package-lock.json
 
-    If the registrant provides a password with less than 5 characters
+🔐 Security Implementation
 
-  - **Response**
-    - **Status code**
-      ```
-      400
-      ```
-    - **Status text**
-      ```
-      Password is too short
-      ```
+Passwords are hashed using bcrypt
 
-- **Scenario 3**
+Plain-text passwords are never stored
 
-  - **Description**:
+Password validation enforces minimum length
 
-    Successful registration of the registrant
+Secure password comparison using hashing
 
-  - **Response**
-      - **Status code**
-        ```
-        200
-        ```
-      - **Status text**
-       ```
-       User created successfully
-       ```
+📌 API Endpoints
+Register User
 
-### API 2
+POST /register
+Creates a new user account after validating username and password.
 
-#### Path: `/login`
+Validations:
 
-#### Method: `POST`
+Username must be unique
 
-**Request**
-```
-{
-  "username": "adam_richard",
-  "password": "richard_567"
-}
-```
+Password length must be greater than 4 characters
 
-- **Scenario 1**
+Login User
 
-  - **Description**:
+POST /login
+Authenticates user credentials and verifies encrypted password.
 
-    If an unregistered user tries to login
+Change Password
 
-  - **Response**
-    - **Status code**
-      ```
-      400
-      ```
-    - **Status text**
-      ```
-      Invalid user
-      ```
+PUT /change-password
+Allows users to update their password after validating the current password.
 
-- **Scenario 2**
+⚙️ Key Concepts Used
 
-  - **Description**:
+REST API architecture
 
-    If the user provides incorrect password
+Password hashing and comparison
 
-  - **Response**
-    - **Status code**
-      ```
-      400
-      ```
-    - **Status text**
-      ```
-      Invalid password
-      ```
+Input validation
 
-- **Scenario 3**
+SQL queries with SQLite
 
-  - **Description**:
+Async/Await
 
-    Successful login of the user
+Express middleware usage
 
-  - **Response**
-    - **Status code**
-      ```
-      200
-      ```
-    - **Status text**
-      ```
-      Login success!
-      ```
-
-### API 3
-
-#### Path: `/change-password`
-
-#### Method: `PUT`
-
-**Request**
-
-```
-{
-  "username": "adam_richard",
-  "oldPassword": "richard_567",
-  "newPassword": "richard@123"
-}
-```
-
-- **Scenario 1**
-
-  - **Description**:
-
-    If the user provides incorrect current password
-
-  - **Response**
-    - **Status code**
-      ```
-      400
-      ```
-    - **Status text**
-      ```
-      Invalid current password
-      ```
-
-- **Scenario 2**
-
-  - **Description**:
-
-    If the user provides new password with less than 5 characters
-
-  - **Response**
-    - **Status code**
-      ```
-      400
-      ```
-    - **Status text**
-      ```
-      Password is too short
-      ```
-
-- **Scenario 3**
-
-  - **Description**:
-
-    Successful password update
-
-  - **Response**
-    - **Status code**
-      ```
-      200
-      ```
-    - **Status text**
-      ```
-      Password updated
-      ```
+▶️ How to Run Locally
+git clone <repository-url>
+cd user-authentication-system
+npm install
+node app.js
 
 
-<br/>
+Server runs at:
 
-Use `npm install` to install the packages.
+http://localhost:3000/
 
-**Export the express instance using the default export syntax.**
+📌 Future Enhancements
 
-**Use Common JS module syntax.**
+JWT-based authentication
+
+Role-based authorization
+
+Input sanitization to prevent SQL injection
+
+Environment-based configuration
+
+API rate limiting
